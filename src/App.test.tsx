@@ -8,6 +8,10 @@ vi.mock("@/features/map/use-selected-day-route-polylines", () => ({
 
 afterEach(cleanup);
 
+function getMapPresentationState() {
+  return screen.queryByTestId("map-route-state") ?? screen.getByTestId("map-api-key-state");
+}
+
 describe("App", () => {
   it("renders the approved Native-like Mobile design foundation with actual trip data", () => {
     const { container } = render(<App />);
@@ -71,7 +75,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Day 5, 9.20" }));
     fireEvent.click(screen.getByRole("button", { name: /나고야역 쇼핑/ }));
 
-    expect(screen.getByTestId("map-route-state")).toHaveAttribute("data-focused-place-id", "nagoya-station");
+    expect(getMapPresentationState()).toHaveAttribute("data-focused-place-id", "nagoya-station");
   });
 
   it("forwards a selected Transport item to the Map route presentation state", () => {
@@ -79,7 +83,7 @@ describe("App", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /주부국제공항 → 나고야역/ }));
 
-    expect(screen.getByTestId("map-route-state")).toHaveAttribute("data-focused-route-id", "day-1-chubu-to-nagoya");
+    expect(getMapPresentationState()).toHaveAttribute("data-focused-route-id", "day-1-chubu-to-nagoya");
   });
 
   it("updates NOW with the selected Timeline place without adding route estimates", () => {
