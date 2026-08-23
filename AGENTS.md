@@ -1,172 +1,171 @@
 # AGENTS.md
 
-## Project Goal
+## 프로젝트 목표
 
-Before doing any product or UI work, read:
+제품 또는 UI 작업을 시작하기 전에 반드시 다음 문서를 읽는다.
 
 - docs/product/vision.md
 
-The goal of this project is to build a mobile-first Travel Dashboard
-that users can rely on during an actual trip.
+이 프로젝트의 목표는 실제 여행 중 사용자가 신뢰하고 사용할 수 있는 모바일 우선 Travel Dashboard를 만드는 것이다.
 
-Do not expand the product scope beyond the MVP without human approval.
+사람의 승인 없이 제품 범위를 MVP 이상으로 확장하지 않는다.
 
-## Working Principles
+## 작업 원칙
 
-Prefer:
+다음을 우선한다.
 
-- simple architecture
-- readable code
-- small components
-- explicit types
-- mobile-first UX
-- maintainable solutions
-- minimal dependencies
+- 단순한 아키텍처
+- 읽기 쉬운 코드
+- 작은 컴포넌트
+- 명시적인 타입
+- 모바일 우선 UX
+- 유지보수 가능한 해결책
+- 최소한의 의존성
 
-Avoid:
+다음은 피한다.
 
-- unnecessary abstractions
-- premature optimization
-- large frameworks without clear benefit
-- duplicate UI systems
-- hidden magic
-- unnecessary backend infrastructure
+- 불필요한 추상화
+- 시기상조의 최적화
+- 분명한 이점이 없는 대규모 프레임워크
+- 중복되는 UI 시스템
+- 숨겨진 마법 같은 동작
+- 불필요한 backend 인프라
 
 ## Human Approval Gates
 
-STOP and ask for human approval before doing any of the following.
+다음 항목을 수행하기 전에는 **반드시 중지하고 사람에게 승인을 요청한다.**
 
-### 1. Product Scope
+### 1. 제품 범위
 
-Human approval is required when:
+다음 경우에는 사람의 승인이 필요하다.
 
-- adding a new user-facing feature
-- removing an MVP feature
-- changing the main user flow
-- changing the purpose of the product
-- significantly changing NOW / MAP / TIMELINE behavior
+- 새로운 사용자 기능 추가
+- MVP 기능 제거
+- 주요 사용자 흐름 변경
+- 제품의 목적 변경
+- NOW / MAP / TIMELINE 동작의 중요한 변경
 
-### 2. Design Direction
+### 2. 디자인 방향
 
-Human approval is required when:
+다음 경우에는 사람의 승인이 필요하다.
 
-- selecting the main visual direction
-- significantly changing the design system
-- changing the overall navigation structure
-- changing the map-centric layout
-- introducing a new major visual style
-- changing how Glass UI is used across the product
+- 주요 시각 디자인 방향 선택
+- design system의 중요한 변경
+- 전체 navigation 구조 변경
+- 지도 중심 레이아웃 변경
+- 새로운 주요 시각 스타일 도입
+- 제품 전반에서 Glass UI를 사용하는 방식 변경
 
-### 3. Architecture
+### 3. 아키텍처
 
-Human approval is required before:
+다음 항목을 수행하기 전에는 사람의 승인이 필요하다.
 
-- adding a major dependency
-- changing the frontend framework
-- introducing a backend
-- introducing a database
-- introducing global state management
-- replacing the map provider
-- introducing authentication
-- introducing server-side infrastructure
+- 주요 의존성 추가
+- frontend framework 변경
+- backend 도입
+- database 도입
+- global state management 도입
+- map provider 교체
+- authentication 도입
+- server-side 인프라 도입
 
-### 4. External APIs and Cost
+### 4. 외부 API 및 비용
 
-Human approval is required before:
+다음 경우에는 사람의 승인이 필요하다.
 
-- enabling a paid external API
-- adding a new Google Maps API
-- changing API billing-related configuration
-- introducing an API that requires a secret
-- sending user data to a third-party service
+- 유료 외부 API 활성화
+- 새 Google Maps API 추가
+- API billing 관련 설정 변경
+- secret이 필요한 API 도입
+- 사용자 데이터를 제3자 서비스로 전송
 
-### 5. Security and Privacy
+### 5. 보안 및 개인정보
 
-Human approval is required before:
+다음 경우에는 사람의 승인이 필요하다.
 
-- storing user location history
-- storing reservation information remotely
-- storing personal travel information on a server
-- adding analytics or tracking
-- exposing any sensitive information externally
+- 사용자 위치 이력 저장
+- 예약 정보를 원격으로 저장
+- 개인 여행 정보를 서버에 저장
+- analytics 또는 tracking 추가
+- 민감한 정보를 외부에 노출
 
-### 6. Release
+### 6. 릴리스
 
-Human approval is required before:
+다음 경우에는 사람의 승인이 필요하다.
 
-- production deployment
-- enabling billing
-- publishing a public URL
-- changing production environment configuration
+- production 배포
+- billing 활성화
+- 공개 URL 게시
+- production 환경 설정 변경
 
-## Do NOT Ask Human For
+## 사람에게 승인 요청하지 않아도 되는 항목
 
-Do not stop for approval for normal implementation details.
+일반적인 구현 세부사항 때문에 승인을 요청하며 작업을 멈추지 않는다.
 
-Examples:
+예시:
 
-- variable names
-- component names
-- file placement
-- refactoring
-- TypeScript fixes
-- lint fixes
-- test implementation
-- small responsive adjustments
-- minor spacing changes
-- internal helper functions
-- accessibility improvements
-- removing dead code
-- splitting large components
-- fixing build errors
+- 변수 이름
+- 컴포넌트 이름
+- 파일 배치
+- 리팩터링
+- TypeScript 수정
+- lint 수정
+- 테스트 구현
+- 작은 responsive 조정
+- 사소한 여백 조정
+- 내부 helper 함수
+- 접근성 개선
+- 사용하지 않는 코드 제거
+- 큰 컴포넌트 분리
+- build 오류 수정
 
-Use your best judgment and continue.
+최선의 판단을 내리고 계속 진행한다.
 
-## UI Rules
+## UI 규칙
 
-The product is mobile-first.
+이 제품은 모바일 우선이다.
 
-Prioritize:
+다음 우선순위를 따른다.
 
-1. readability
-2. usability during travel
-3. fast access to the next action
-4. map clarity
-5. visual polish
+1. 가독성
+2. 여행 중 사용성
+3. 다음 행동에 빠르게 접근할 수 있는지
+4. 지도 명확성
+5. 시각적 완성도
 
-Glass UI should be used selectively.
+Glass UI는 선택적으로 사용해야 한다.
 
-Recommended areas:
+권장 영역:
 
-- floating map overlays
+- 지도 위 floating overlay
 - NOW panel
 - bottom sheet
-- compact navigation surfaces
+- 간결한 navigation surface
 
-Avoid applying Glass UI to every surface.
+모든 surface에 Glass UI를 적용하지 않는다.
 
-Do not sacrifice readability for visual effects.
+시각 효과 때문에 가독성을 희생하지 않는다.
 
-## Dependency Policy
+## 의존성 정책
 
-Do not install a dependency simply because it makes implementation easier.
+구현이 편하다는 이유만으로 의존성을 설치하지 않는다.
 
-Before adding a dependency, ask:
+의존성을 추가하기 전에 다음을 확인한다.
 
-1. Can this be implemented simply without it?
-2. Is the library actively maintained?
-3. Does it significantly improve accessibility, UX, or maintainability?
-4. Does it duplicate something already in the project?
+1. 라이브러리 없이 간단하게 구현할 수 있는가?
+2. 라이브러리가 활발히 유지보수되고 있는가?
+3. 접근성, UX 또는 유지보수성을 크게 개선하는가?
+4. 이미 프로젝트에 있는 것을 중복하지 않는가?
 
-Major dependencies require human approval.
+주요 의존성에는 사람의 승인이 필요하다.
 
-## Code Quality
+## 코드 품질
 
-Prefer TypeScript strictness.
+TypeScript strictness를 우선한다.
 
-Avoid `any` unless there is a strong reason.
+강한 이유가 없다면 `any`를 피한다.
 
-Prefer domain-specific types such as:
+다음과 같은 domain-specific type을 우선한다.
 
 - Trip
 - TripDay
@@ -174,42 +173,42 @@ Prefer domain-specific types such as:
 - TransportSegment
 - Reservation
 
-Keep map-related code isolated from unrelated UI logic.
+map 관련 코드는 관련 없는 UI 로직과 분리한다.
 
 ## Definition of Done
 
-A task is not complete until:
+다음 조건을 모두 만족하기 전까지 작업은 완료되지 않는다.
 
-- TypeScript passes
-- lint passes
-- tests pass
-- build passes
-- mobile behavior has been checked
-- no obvious accessibility regression exists
+- TypeScript 통과
+- lint 통과
+- 테스트 통과
+- build 통과
+- 모바일 동작 확인
+- 명백한 접근성 회귀 없음
 
-If automated checks exist, run them before marking work complete.
+자동화된 검사가 있다면 완료로 표시하기 전에 실행한다.
 
-## Agent Behavior
+## Agent 행동 원칙
 
-When given a task:
+작업을 받으면 다음을 따른다.
 
-1. Read relevant project documentation.
-2. Inspect the existing implementation before changing code.
-3. Make the smallest reasonable change.
-4. Add or update tests when appropriate.
-5. Run available validation checks.
-6. Summarize what changed.
-7. Clearly report unresolved issues.
+1. 관련 프로젝트 문서를 읽는다.
+2. 코드를 변경하기 전에 기존 구현을 살펴본다.
+3. 합리적으로 가능한 가장 작은 변경을 만든다.
+4. 적절한 경우 테스트를 추가하거나 수정한다.
+5. 제공된 검증 절차를 실행한다.
+6. 변경 사항을 요약한다.
+7. 해결되지 않은 문제를 명확히 보고한다.
 
-If a Human Approval Gate is reached:
+Human Approval Gate에 도달하면:
 
-STOP.
+**반드시 중지한다.**
 
-Explain:
+다음을 설명한다.
 
-- what decision is required
-- why it matters
-- reasonable options
-- your recommendation
+- 어떤 결정이 필요한지
+- 왜 중요한지
+- 합리적인 선택지
+- 권장안
 
-Do not continue past the gate until approval is given.
+승인을 받기 전에는 그 지점을 넘어 계속 진행하지 않는다.

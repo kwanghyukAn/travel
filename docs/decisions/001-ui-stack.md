@@ -1,122 +1,114 @@
 # ADR-001: UI Stack
 
-## Status
+## 상태
 
-Accepted
+승인됨
 
-## Decision Date
+## 결정 일자
 
 2026-08-21
 
-## Context
+## 배경
 
-The Travel Dashboard requires a premium, mobile-first,
-map-centric UI while keeping accessibility and maintainability high.
+Travel Dashboard는 접근성과 유지보수성을 높은 수준으로 유지하면서, premium하고 모바일 우선이며 지도 중심인 UI가 필요하다.
 
-The project also needs UI code that coding agents can easily inspect,
-modify, test, and maintain.
+또한 이 프로젝트에는 coding agent가 쉽게 검사하고, 수정하고, 테스트하고, 유지보수할 수 있는 UI 코드가 필요하다.
 
-## Decision
+## 결정
 
-We will use:
+다음을 사용한다.
 
-- shadcn/ui as the primary UI component source
-- Base UI as the primitive foundation
-- Tailwind CSS for styling
-- Motion for React for advanced animation
-- project-owned design tokens
-- project-owned domain components
+- 기본 UI 컴포넌트 소스로 shadcn/ui
+- primitive foundation으로 Base UI
+- 스타일링에 Tailwind CSS
+- 고급 애니메이션에 Motion for React
+- 프로젝트 소유 design token
+- 프로젝트 소유 domain component
 
-Visual libraries such as:
+다음과 같은 visual library는:
 
 - Magic UI
 - Aceternity UI
 - Origin UI
 
-may be used only as design inspiration or selective source references.
+디자인 영감 또는 선택적 source reference로만 사용할 수 있다.
 
-They must not become additional UI foundations.
+이들은 추가 UI foundation이 되어서는 안 된다.
 
-## Primitive Policy
+## Primitive 정책
 
-Use one primitive foundation only.
+primitive foundation은 하나만 사용한다.
 
-Base UI is the approved primitive foundation.
+Base UI가 승인된 primitive foundation이다.
 
-Do not independently introduce:
+새로운 사람의 architecture 결정 없이는 다음을 독립적으로 도입하지 않는다.
 
 - Radix UI
 - React Aria
 - Headless UI
 - Ark UI
 
-without a new human architecture decision.
+## 애니메이션 정책
 
-## Animation Policy
+단순한 효과에는 CSS transition을 우선한다.
 
-Prefer CSS transitions for simple effects.
-
-Use Motion when the interaction requires:
+다음과 같은 상호작용이 필요할 때 Motion을 사용한다.
 
 - layout animation
 - presence animation
-- coordinated transitions
-- gestures
-- complex state transitions
+- 조정된 transition
+- gesture
+- 복잡한 상태 전환
 
-All Motion usage must respect reduced-motion preferences.
+모든 Motion 사용은 reduced-motion 환경설정을 존중해야 한다.
 
-## Glass UI Policy
+## Glass UI 정책
 
-Glass UI is allowed for:
+Glass UI는 다음에 사용할 수 있다.
 
 - NOW floating panel
-- map overlays
-- bottom sheets
-- compact navigation surfaces
+- map overlay
+- bottom sheet
+- 간결한 navigation surface
 
-Glass UI should not be the default treatment for:
+Glass UI는 다음의 기본 처리 방식이 되어서는 안 된다.
 
 - timeline content
-- place cards
-- general content surfaces
-- all dialogs
+- place card
+- 일반 content surface
+- 모든 dialog
 
-Readability has priority over visual effects.
+시각 효과보다 가독성을 우선한다.
 
 ## Bottom Sheet MVP
 
-The MVP will not include complex drag/snap behavior.
+MVP에는 복잡한 drag/snap 동작을 포함하지 않는다.
 
-Start with simple controlled states such as:
+다음과 같은 단순한 controlled state로 시작한다.
 
 - closed
 - partial/open
 
-Advanced drag and snap interactions require later UX review.
+고급 drag 및 snap interaction에는 이후 UX 검토가 필요하다.
 
-## Source Ownership
+## 소스 소유권
 
-Prefer UI implementations where application source code is locally owned.
+애플리케이션 소스 코드가 로컬에 소유되는 UI 구현을 우선한다.
 
-shadcn components may be modified to match the Travel Dashboard
-design system.
+shadcn 컴포넌트는 Travel Dashboard design system에 맞게 수정할 수 있다.
 
-Avoid treating copied visual components as immutable external code.
+복사한 visual component를 변경할 수 없는 외부 코드로 취급하지 않는다.
 
-## Rejected Alternatives
+## 기각된 대안
 
-### Base UI + custom CSS only
+### Base UI + custom CSS만 사용
 
-Architecturally clean but requires more foundational UI work
-than necessary for this product.
+아키텍처 측면에서는 깔끔하지만, 이 제품에 필요한 foundational UI 작업이 너무 많다.
 
 ### Mantine / MUI
 
-Useful complete design systems, but introduce a larger visual and
-architectural surface than desired.
+유용한 완성형 design system이지만, 원하는 수준보다 더 큰 시각적·아키텍처적 범위를 도입한다.
 
-### Multiple primitive systems
+### 여러 primitive system
 
-Rejected because overlapping focus, portal and interaction systems
-increase complexity and testing cost.
+focus, portal, interaction system이 겹치면 복잡성과 테스트 비용이 증가하므로 기각했다.

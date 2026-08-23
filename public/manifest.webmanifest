@@ -1,0 +1,17 @@
+{
+  "name": "Travel Dashboard · 나고야 여행",
+  "short_name": "Travel Dashboard",
+  "start_url": "/travel/",
+  "scope": "/travel/",
+  "display": "standalone",
+  "background_color": "#eaf2ee",
+  "theme_color": "#eaf2ee",
+  "icons": [
+    {
+      "src": "/travel/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
