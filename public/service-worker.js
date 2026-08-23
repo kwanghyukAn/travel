@@ -1,9 +1,15 @@
 const CACHE_NAME = "travel-dashboard-shell-v1"
 const APP_BASE_PATH = new URL(self.registration.scope).pathname
 const appUrl = (path = "") => new URL(path, self.registration.scope).toString()
-const APP_SHELL = [appUrl(), appUrl("index.html"), appUrl("manifest.webmanifest"), appUrl("favicon.svg")]
+const APP_SHELL = [
+  appUrl(),
+  appUrl("index.html"),
+  appUrl("manifest.webmanifest"),
+  appUrl("icons/pwa/travel-dashboard-192.png"),
+  appUrl("icons/pwa/travel-dashboard-512.png"),
+]
 
-const isCacheableStaticAsset = (url) => url.pathname.startsWith(`${APP_BASE_PATH}assets/`) || url.pathname === `${APP_BASE_PATH}favicon.svg`
+const isCacheableStaticAsset = (url) => url.pathname.startsWith(`${APP_BASE_PATH}assets/`) || url.pathname.startsWith(`${APP_BASE_PATH}icons/pwa/`)
 const isAttachment = (url) => url.pathname.startsWith(`${APP_BASE_PATH}trips/`)
 
 self.addEventListener("install", (event) => {

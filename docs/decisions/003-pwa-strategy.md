@@ -126,7 +126,7 @@ Google Map basemap, Google Maps API, runtime Routes API는 online enhancement로
 포함:
 
 - app name, short name, theme color, standalone display를 포함한 manifest
-- 기존 SVG favicon을 사용하는 manifest icon 선언과 향후 전용 icon 추가를 위한 `public/icons/pwa/` 구조
+- 여행용 PNG icon(192px, 512px) manifest 선언과 `public/icons/pwa/` 구조
 - app shell precache
 - 같은 origin의 React build asset runtime cache
 - offline에서 cache된 app shell과 Trip data 재열람

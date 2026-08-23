@@ -55,7 +55,7 @@ https://kwanghyukan.github.io/travel/*
 
 | 항목 | GitHub Pages project path 처리 |
 | --- | --- |
-| manifest | `/travel/manifest.webmanifest` |
+| manifest icon | `/travel/icons/pwa/travel-dashboard-192.png`, `/travel/icons/pwa/travel-dashboard-512.png` |
 | service worker | `/travel/service-worker.js`를 `/travel/` scope로 등록 |
 | app shell precache | service worker의 실제 registration scope에서 계산 |
 | React asset | `/travel/assets/…`만 runtime cache |
